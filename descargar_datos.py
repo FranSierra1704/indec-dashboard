@@ -19,7 +19,7 @@ def traer_todo(endpoint, filtros=None):
     return pd.DataFrame(filas)
 
 load_dotenv()
-headers = {"Authorization": f"Bearer {os.getenv('INDEC_TOKEN')}"}
+headers = {"Authorization": f"Bearer {os.getenv('INDEC_TOKEN', '').strip()}"}
 
 os.makedirs("datos", exist_ok=True)   # crea la carpeta "datos" si no existe
 
