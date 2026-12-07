@@ -39,3 +39,9 @@ Para actualizar los datos, creá un `.env` con `INDEC_TOKEN=tu_token` y corré `
 
 ---
 Fuente de datos: INDEC (api.indec.gob.ar). Construido con asistencia de IA.
+
+## Próximos pasos
+- Link para poder acceder:
+    https://indec-dashboard-n9ycdk4cf56pb9kp8opafl.streamlit.app/
+    
+    
