@@ -10,6 +10,7 @@ def traer_todo(endpoint, filtros=None):
     while True:
         params = {"limit": 1000, "offset": offset, **(filtros or {})}
         r = requests.get(url, headers=headers, params=params)
+        r.raise_for_status()
         pagina = r.json()
         filas.extend(pagina)
         if len(pagina) < 1000:
@@ -20,14 +21,11 @@ def traer_todo(endpoint, filtros=None):
 load_dotenv()
 headers = {"Authorization": f"Bearer {os.getenv('INDEC_TOKEN')}"}
 
-# aquí pegás tu función traer_todo (igual que antes)
-
 os.makedirs("datos", exist_ok=True)   # crea la carpeta "datos" si no existe
 
-# df_ipc = traer_todo("ipc_nacional",
-#                     {"region": "eq.Nacional", "tipo_de_indicador": "eq.v_m"})
-# df_ipc.to_csv("datos/ipc.csv", index=False)
-# print("IPC:", df_ipc.shape)
+df_ipc = traer_todo("ipc_nacional",{"region": "eq.Nacional", "tipo_de_indicador": "eq.v_m"})
+df_ipc.to_csv("datos/ipc.csv", index=False)
+print("IPC:", df_ipc.shape)
 
 endpoints = {
     "salarios": "indice_salarios",
