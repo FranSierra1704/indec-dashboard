@@ -12,7 +12,7 @@ def leer(archivo):
     return df.sort_values("periodo")
 
 ipc = leer("ipc.csv")
-ipc = ipc[ipc["descripcion"] == "Nivel general"]
+ipc = ipc[ipc["codigo"] == "0"]
 
 sal = leer("salarios.csv")
 sal = sal[(sal["descripcion"] == "Nivel general") & (sal["tipo_de_indicador"] == "v_m")]
