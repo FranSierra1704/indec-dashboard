@@ -56,12 +56,13 @@ def grafico(df, x, y, titulo, *, color=None, porcentaje=True, frecuencia="mensua
     fig.update_yaxes(showgrid=True, gridcolor="#E5ECF2", zeroline=False, automargin=True)
     if porcentaje:
         fig.update_yaxes(ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 
 def comparacion_anual(df, periodo_col, valor_col, metodo, etiqueta):
     """Crea la serie YTD por año y su comparación homogénea con el año previo."""
-    d = df[[periodo_col, valor_col]].dropna().copy().sort_values(periodo_col)
+    # Conservamos columnas auxiliares como trimestre para los ejes y etiquetas.
+    d = df.dropna(subset=[periodo_col, valor_col]).copy().sort_values(periodo_col)
     d["anio"] = d[periodo_col].dt.year
     d["mes"] = d[periodo_col].dt.month
     if metodo == "ipc":
