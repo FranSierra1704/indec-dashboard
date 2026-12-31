@@ -142,7 +142,7 @@ with t1:
     grafico(cbt[cbt["periodo"] >= desde], "periodo", "valor", f"La canasta básica total por adulto llegó a ${ultimo_cbt['valor']:,.0f} en {periodo_mensual(cbt)}", porcentaje=False)
     ytd_ipc, ipc_actual, ipc_previo = comparacion_anual(ipc, "periodo", "valor", "ipc", "IPC")
     if ytd_ipc is not None:
-        grafico(ytd_ipc, "mes", "ytd", f"IPC acumulado enero–{mes_comun[:2]}: {ipc_actual:.1f}% este año vs. {ipc_previo:.1f}% el anterior", color="serie", frecuencia="mensual")
+        grafico(ytd_ipc, "mes", "ytd", f"IPC acumulado desde enero a {periodo_mensual(cbt)}: {ipc_actual:.1f}% este año vs. {ipc_previo:.1f}% el anterior", color="serie", frecuencia="mensual")
         st.caption("Acumulado calculado por composición de las variaciones mensuales; comparación enero al mismo mes de cada año.")
 
 with t2:
