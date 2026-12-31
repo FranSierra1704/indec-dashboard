@@ -2,7 +2,10 @@
 
 Tablero interactivo con los principales indicadores del INDEC: inflación, salarios, canasta básica, actividad económica, empleo y pobreza.
 
-**Pregunta central:** ¿le ganan los salarios a la inflación?
+**Pregunta central:** ¿Como se comportaron las principales variables macroeconómicas en este año?
+
+**Link para poder acceder:**
+    https://indec-dashboard-n9ycdk4cf56pb9kp8opafl.streamlit.app/
 
 ## Qué muestra
 - **KPIs:** última inflación mensual, variación de salarios y Canasta Básica Total.
@@ -39,9 +42,5 @@ Para actualizar los datos, creá un `.env` con `INDEC_TOKEN=tu_token` y corré `
 
 ---
 Fuente de datos: INDEC (api.indec.gob.ar). Construido con asistencia de IA.
-
-## Próximos pasos
-- Link para poder acceder:
-    https://indec-dashboard-n9ycdk4cf56pb9kp8opafl.streamlit.app/
     
     
