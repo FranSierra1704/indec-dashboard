@@ -93,7 +93,7 @@ def comparacion_anual(df, periodo_col, valor_col, metodo, etiqueta):
 
 
 ipc = leer("ipc.csv")
-ipc = ipc[ipc["codigo"] == "0"].copy()
+ipc = ipc[ipc["codigo"] == "0"].drop_duplicates().copy()
 salarios_raw = leer("salarios.csv")
 sal = salarios_raw[(salarios_raw["descripcion"] == "Nivel general") & (salarios_raw["tipo_de_indicador"] == "v_m")].copy()
 sal_acum = salarios_raw[(salarios_raw["descripcion"] == "Nivel general") & (salarios_raw["tipo_de_indicador"] == "v_acum")].copy()

@@ -80,7 +80,7 @@ load_dotenv()
 headers = {"Authorization": f"Bearer {os.getenv('INDEC_TOKEN', '').strip()}"}
 os.makedirs("datos", exist_ok=True)
 
-df_ipc = traer_todo("ipc_nacional", {"region": "eq.Nacional", "tipo_de_indicador": "eq.v_m"})
+df_ipc = traer_todo("ipc_nacional", {"region": "eq.Nacional", "tipo_de_indicador": "eq.v_m"}).drop_duplicates()
 df_ipc.to_csv("datos/ipc.csv", index=False)
 print("IPC:", df_ipc.shape)
 
