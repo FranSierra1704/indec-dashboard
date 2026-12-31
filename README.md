@@ -1,46 +1,41 @@
 # 📊 Dashboard de indicadores económicos de Argentina
 
-Tablero interactivo con los principales indicadores del INDEC: inflación, salarios, canasta básica, actividad económica, empleo y pobreza.
+**¿Cómo evolucionan los principales indicadores económicos de Argentina?** El tablero reúne datos oficiales del INDEC sobre precios, ingresos, actividad, empleo y pobreza, y compara sus cambios según la frecuencia de cada serie.
 
-**Pregunta central:** ¿Como se comportaron las principales variables macroeconómicas en este año?
-
-**Link para poder acceder:**
-    https://indec-dashboard-n9ycdk4cf56pb9kp8opafl.streamlit.app/
+[Ver el tablero en vivo](https://indec-dashboard-n9ycdk4cf56pb9kp8opafl.streamlit.app/)
 
 ## Qué muestra
-- **KPIs:** última inflación mensual, variación de salarios y Canasta Básica Total.
-- **Precios:** inflación mensual y evolución de la canasta básica.
-- **Ingresos:** salarios vs. inflación, mes a mes.
-- **Actividad:** EMAE original vs. desestacionalizado, y variación interanual.
-- **Trabajo y pobreza:** desocupación, informalidad, pobreza e indigencia (EPH).
+
+- **Precios e ingresos:** IPC y salarios mes a mes; acumulados del IPC y salarios comparados con el mismo tramo del año anterior.
+- **Actividad:** EMAE mensual y PBI real trimestral; sus comparaciones acumuladas respetan la frecuencia de cada serie.
+- **Trabajo y pobreza:** desocupación e informalidad trimestrales; pobreza e indigencia semestrales, para los 31 aglomerados urbanos.
+- **Canasta básica:** evolución mensual de la Canasta Básica Total por adulto equivalente.
 
 ## Cómo funciona
-1. `descargar_datos.py` se conecta a la API oficial del INDEC (autenticación JWT), filtra y pagina los datos, y los guarda en CSV.
-2. `app.py` lee esos CSV y arma el tablero con Streamlit y Plotly.
+
+API del INDEC + Excel oficial de PBI → descargar_datos.py → CSV → app.py (Streamlit + Plotly)
+
+El descargador consulta la API con paginación y guarda los datos en CSV. GitHub Actions intenta actualizar esos archivos el día 20 de cada mes. La app lee los CSV publicados; no llama a la API en cada visita.
+
+## Qué demuestra
+
+- Consumo de una API con token, paginación, manejo de duplicados y guardado de credenciales fuera del código.
+- Integración de indicadores con frecuencias y unidades distintas, con comparaciones calculadas desde los datos.
+- Automatización de la descarga mensual con GitHub Actions.
 
 ## Tecnologías
-Python · requests · pandas · Streamlit · Plotly · API del INDEC
 
-## Qué aprendí
-- Autenticarme en una API con token, guardado en `.env` y fuera del repo.
-- Resolver la paginación (máximo 1000 filas por pedido) y filtrar desde la API.
-- Detectar series mezcladas (índice vs. variación, original vs. desestacionalizada).
-- Manejar datos con distinta frecuencia: mensual, trimestral y semestral.
+Python · requests · pandas · Streamlit · Plotly · GitHub Actions
 
-## Cómo correrlo
-```
+## Correrlo localmente
+
+~~~powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 streamlit run app.py
-```
-Para actualizar los datos, creá un `.env` con `INDEC_TOKEN=tu_token` y corré `python descargar_datos.py`.
+~~~
 
-## Próximos pasos
-- Actualización automática mensual con GitHub Actions.
-- Agente con la API de Claude que responda preguntas sobre los datos.
+La app usa los CSV incluidos. Para volver a descargarlos localmente, creá un archivo .env con INDEC_TOKEN=tu_token y ejecutá python descargar_datos.py. No subas el token al repositorio.
 
----
-Fuente de datos: INDEC (api.indec.gob.ar). Construido con asistencia de IA.
-    
-    
+**Fuente:** [INDEC](https://www.indec.gob.ar/), API de indicadores y cuadro oficial trimestral de PBI.
