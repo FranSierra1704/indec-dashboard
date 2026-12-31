@@ -129,8 +129,22 @@ k3.metric(f"Canasta básica total por adulto · {periodo_mensual(cbt)}", f"${cbt
 st.caption("Los indicadores pueden publicarse en meses distintos; la respuesta compara el último mes disponible en ambas series.")
 st.divider()
 
-meses = st.slider("Meses a mostrar en los gráficos mensuales", 6, 60, 12)
-desde = ipc["periodo"].max() - pd.DateOffset(months=meses)
+rangos_mensuales = {
+    "\u00daltimos 6 meses": 6,
+    "\u00daltimo a\u00f1o": 12,
+    "\u00daltimos 2 a\u00f1os": 24,
+    "\u00daltimos 3 a\u00f1os": 36,
+    "\u00daltimos 5 a\u00f1os": 60,
+}
+periodo_elegido = st.selectbox(
+    "Per\u00edodo de los gr\u00e1ficos mensuales",
+    options=list(rangos_mensuales),
+    index=1,
+    help="Eleg\u00ed cu\u00e1ntos meses recientes quer\u00e9s ver. Las comparaciones acumuladas conservan enero hasta el \u00faltimo mes disponible.",
+)
+meses = rangos_mensuales[periodo_elegido]
+# Restar meses - 1 muestra exactamente el rango elegido, incluido el mes mas reciente.
+desde = ipc["periodo"].max() - pd.DateOffset(months=meses - 1)
 t1, t2, t3, t4 = st.tabs(["Precios", "Ingresos", "Actividad", "Trabajo y pobreza"])
 
 with t1:
@@ -151,7 +165,7 @@ with t2:
     titulo_comparacion = (f"En {mes_comun}, salarios superaron a inflación por {brecha:.2f} pp" if brecha > 0 else
                           f"En {mes_comun}, salarios quedaron {abs(brecha):.2f} pp debajo de inflación" if brecha < 0 else
                           f"En {mes_comun}, salarios e inflación variaron lo mismo")
-    grafico(comp, "periodo", ["Inflación", "Salarios"], titulo_comparacion)
+    grafico(comp[comp["periodo"] >= desde], "periodo", ["Inflación", "Salarios"], titulo_comparacion)
     ytd_sal, sal_actual, sal_previo = comparacion_anual(sal_acum, "periodo", "valor", "acumulado", "Salarios")
     if ytd_sal is not None:
         grafico(ytd_sal, "mes", "ytd", f"Salarios acumularon {sal_actual:.1f}% a la fecha vs. {sal_previo:.1f}% en el mismo período anterior", color="serie", frecuencia="mensual")
